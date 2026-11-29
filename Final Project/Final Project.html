@@ -67,32 +67,64 @@
   <p id ="digit-9"></p>
   <p id ="digit-10"></p>
   </div>
-    <button type="submit">Submit</button>
+    <button type="submit" id ="submit">Submit</button>
     <p class="error"></p>
 
   <script>
     function getRandomNumber() {
     return Math.floor(Math.random()*10 + 1)};
     document.getElementById("button1").addEventListener("click",function(){
-      const num1 = getRandomNumber();})
+      let num1 = getRandomNumber();
+      let text1 = toString(text1);
+    document.createTextNode(text1);})
     document.getElementById("button2").addEventListener("click",function(){
-      const num2 = getRandomNumber();})
+      let num2 = getRandomNumber();
+      let text2 = toString(num2);
+    document.createTextNode(text2);})
     document.getElementById("button3").addEventListener("click",function(){
-      const num3 = getRandomNumber();})
+      let num3 = getRandomNumber();
+      let text3 = toString(num3);      
+    document.createTextNode(text3);})
     document.getElementById("button4").addEventListener("click",function(){
-      const num4 = getRandomNumber();})
+      let num4 = getRandomNumber();
+      let text4 = toString(num4);      
+    document.createTextNode(text4);})
     document.getElementById("button5").addEventListener("click",function(){
-      const num5 = getRandomNumber();})
+      let num5 = getRandomNumber();
+      let text5 = toString(num5);
+    document.createTextNode(text5);})
     document.getElementById("button6").addEventListener("click",function(){
-      const num6 = getRandomNumber();})
+      let num6 = getRandomNumber();
+      let text6 = toString(num6);
+    document.createTextNode(text6);})
     document.getElementById("button7").addEventListener("click",function(){
-      const num7 = getRandomNumber();})
+      let num7 = getRandomNumber();
+      let text7 = toString(num7);
+    document.createTextNode(text7);})
     document.getElementById("button8").addEventListener("click",function(){
-      const num8 = getRandomNumber();})
+      let num8 = getRandomNumber();
+      let text8 = toString(num8);
+    document.createTextNode(text8);})
     document.getElementById("button9").addEventListener("click",function(){
-      const num9 = getRandomNumber();})
+      let num9 = getRandomNumber();
+      let text9 = toString(num9);
+    document.createTextNode(text9);})
     document.getElementById("button10").addEventListener("click",function(){
-      const num10 = getRandomNumber();})
+      let num10 = getRandomNumber();
+      let text10 = toString(num10);
+    document.createTextNode(text10);})
+    document.getElementById("submit").addEventListener("click",function(){
+      if (document.getElementById("digit-1") !== "" ||
+          document.getElementById("digit-2") !== "" ||
+          document.getElementById("digit-3") !== "" ||
+          document.getElementById("digit-4") !== "" ||
+          document.getElementById("digit-5") !== "" ||
+          document.getElementById("digit-6") !== "" ||
+          document.getElementById("digit-7") !== "" ||
+          document.getElementById("digit-8") !== "" ||
+          document.getElementById("digit-9") !== "" ||
+          document.getElementById("digit-10") !== ""){}
+    })
   </script>
 </body>
 </html>
