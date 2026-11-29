@@ -44,75 +44,55 @@
 <body>
   <h1>Enter your Phone Number</h1>
   <div class="buttons">
-    <input type="button" id="button1">Go</button>
-    <input type="button" id="button2">Go</button>
-    <input type="button" id="button3">Go</button>
-    <input type="button" id="button4">Go</button>
-    <input type="button" id="button5">Go</button>
-    <input type="button" id="button6">Go</button>
-    <input type="button" id="button7">Go</button>
-    <input type="button" id="button8">Go</button>
-    <input type="button" id="button9">Go</button>
-    <input type="button" id="button10">Go</button>
+    <button type="button" id="button1" onclick="replaceNumber1">Go</button>
+    <button type="button" id="button2" onclick="replaceNumber2">Go</button>
+    <button type="button" id="button3" onclick="replaceNumber3">Go</button>
+    <button type="button" id="button4" onclick="replaceNumber4">Go</button>
+    <button type="button" id="button5" onclick="replaceNumber5">Go</button>
+    <button type="button" id="button6" onclick="replaceNumber6">Go</button>
+    <button type="button" id="button7" onclick="replaceNumber7">Go</button>
+    <button type="button" id="button8" onclick="replaceNumber8">Go</button>
+    <button type="button" id="button9" onclick="replaceNumber9">Go</button>
+    <button type="button" id="button10" onclick="replaceNumber10">Go</button>
   </div>
   <div class="phone-digits">
-  <p id ="digit-1"></p>
-  <p id ="digit-2"></p>
-  <p id ="digit-3"></p>
-  <p id ="digit-4"></p>
-  <p id ="digit-5"></p>
-  <p id ="digit-6"></p>
-  <p id ="digit-7"></p>
-  <p id ="digit-8"></p>
-  <p id ="digit-9"></p>
-  <p id ="digit-10"></p>
+  <p id ="digit-1"><div></div></p>
+  <p id ="digit-2"><div></div></p>
+  <p id ="digit-3"><div></div></p>
+  <p id ="digit-4"><div></div></p>
+  <p id ="digit-5"><div></div></p>
+  <p id ="digit-6"><div></div></p>
+  <p id ="digit-7"><div></div></p>
+  <p id ="digit-8"><div></div></p>
+  <p id ="digit-9"><div></div></p>
+  <p id ="digit-10"><div></div></p>
   </div>
     <button type="submit" id ="submit">Submit</button>
     <p class="error"></p>
 
   <script>
     function getRandomNumber() {
-    return Math.floor(Math.random()*10 + 1)};
-    document.getElementById("button1").addEventListener("click",function(){
-      let num1 = getRandomNumber();
-      let text1 = toString(text1);
-    document.createTextNode(text1);})
-    document.getElementById("button2").addEventListener("click",function(){
-      let num2 = getRandomNumber();
-      let text2 = toString(num2);
-    document.createTextNode(text2);})
-    document.getElementById("button3").addEventListener("click",function(){
-      let num3 = getRandomNumber();
-      let text3 = toString(num3);      
-    document.createTextNode(text3);})
-    document.getElementById("button4").addEventListener("click",function(){
-      let num4 = getRandomNumber();
-      let text4 = toString(num4);      
-    document.createTextNode(text4);})
-    document.getElementById("button5").addEventListener("click",function(){
-      let num5 = getRandomNumber();
-      let text5 = toString(num5);
-    document.createTextNode(text5);})
-    document.getElementById("button6").addEventListener("click",function(){
-      let num6 = getRandomNumber();
-      let text6 = toString(num6);
-    document.createTextNode(text6);})
-    document.getElementById("button7").addEventListener("click",function(){
-      let num7 = getRandomNumber();
-      let text7 = toString(num7);
-    document.createTextNode(text7);})
-    document.getElementById("button8").addEventListener("click",function(){
-      let num8 = getRandomNumber();
-      let text8 = toString(num8);
-    document.createTextNode(text8);})
-    document.getElementById("button9").addEventListener("click",function(){
-      let num9 = getRandomNumber();
-      let text9 = toString(num9);
-    document.createTextNode(text9);})
-    document.getElementById("button10").addEventListener("click",function(){
-      let num10 = getRandomNumber();
-      let text10 = toString(num10);
-    document.createTextNode(text10);})
+    return Math.floor(Math.random()*10)};
+    function replaceNumber1() {
+    document.getElementById('digit1').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    function replaceNumber2() {
+    document.getElementById('digit2').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    function replaceNumber3() {
+    document.getElementById('digit3').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    function replaceNumber4() {
+    document.getElementById('digit4').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    function replaceNumber5() {
+    document.getElementById('digit5').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    function replaceNumber6() {
+    document.getElementById('digit6').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    function replaceNumber7() {
+    document.getElementById('digit7').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    function replaceNumber8() {
+    document.getElementById('digit8').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    function replaceNumber9() {
+    document.getElementById('digit9').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    function replaceNumber10() {
+    document.getElementById('digit10').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
     document.getElementById("submit").addEventListener("click",function(){
       if (document.getElementById("digit-1") !== "" ||
           document.getElementById("digit-2") !== "" ||
