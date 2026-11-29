@@ -4,68 +4,112 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enter Your Phone Number</title>
-  <style>
+    <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
+      font-family: Tahoma, Verdana, sans-serif;
       text-align: center;
-      padding: 40px 20px;
+      padding: 32px 16px;
+      margin: 0;
     }
 
     h1 {
-      font-size: 2.5rem;
-      margin-bottom: 24px;
+      font-size: clamp(1.6rem, 5vw, 2.5rem);
+      margin: 0 0 24px;
     }
 
-    .phone-inputs {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
-      max-width: 500px;
+      width: min(100%, 500px);
       margin: 0 auto 24px;
     }
 
-    .phone-inputs input {
-      width: 38px;
-      height: 48px;
-      font-size: 1.5rem;
-      text-align: center;
-      border: 1px solid #999;
-      border-radius: 6px;
-    }
-
-    button {
-      padding: 12px 28px;
+    .buttons button,
+    #submit {
+      padding: 12px 8px;
       font-size: 1rem;
       cursor: pointer;
+    }
+
+    .phone-digits {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: clamp(3px, 1.5vw, 8px);
+      width: min(100%, 500px);
+      margin: 0 auto 24px;
+    }
+
+    .phone-digit {
+      min-width: 0;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid #999;
+      border-radius: 6px;
+      font-size: clamp(0.85rem, 3vw, 1.5rem);
+      margin: 0;
+    }
+
+    .error {
+      color: #b00020;
+      min-height: 1.25em;
+    }
+
+    /* Tablet */
+    @media (min-width: 600px) {
+      body {
+        padding: 48px 24px;
+      }
+
+      .buttons {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Laptop and larger screens */
+    @media (min-width: 900px) {
+      .buttons {
+        grid-template-columns: repeat(10, 1fr);
+        max-width: 900px;
+      }
+
+      .phone-digits {
+        max-width: 700px;
+      }
     }
   </style>
 </head>
 <body>
   <h1>Enter your Phone Number</h1>
   <div class="buttons">
-    <button type="button" id="button1" onclick="replaceNumber1">Go</button>
-    <button type="button" id="button2" onclick="replaceNumber2">Go</button>
-    <button type="button" id="button3" onclick="replaceNumber3">Go</button>
-    <button type="button" id="button4" onclick="replaceNumber4">Go</button>
-    <button type="button" id="button5" onclick="replaceNumber5">Go</button>
-    <button type="button" id="button6" onclick="replaceNumber6">Go</button>
-    <button type="button" id="button7" onclick="replaceNumber7">Go</button>
-    <button type="button" id="button8" onclick="replaceNumber8">Go</button>
-    <button type="button" id="button9" onclick="replaceNumber9">Go</button>
-    <button type="button" id="button10" onclick="replaceNumber10">Go</button>
+    <button type="button" id="button1" onclick="replaceNumber1()">Digit 1</button>
+    <button type="button" id="button2" onclick="replaceNumber2()">Digit 2</button>
+    <button type="button" id="button3" onclick="replaceNumber3()">Digit 3</button>
+    <button type="button" id="button4" onclick="replaceNumber4()">Digit 4</button>
+    <button type="button" id="button5" onclick="replaceNumber5()">Digit 5</button>
+    <button type="button" id="button6" onclick="replaceNumber6()">Digit 6</button>
+    <button type="button" id="button7" onclick="replaceNumber7()">Digit 7</button>
+    <button type="button" id="button8" onclick="replaceNumber8()">Digit 8</button>
+    <button type="button" id="button9" onclick="replaceNumber9()">Digit 9</button>
+    <button type="button" id="button10" onclick="replaceNumber10()">Digit 10</button>
   </div>
   <div class="phone-digits">
-  <p id ="digit-1"><div></div></p>
-  <p id ="digit-2"><div></div></p>
-  <p id ="digit-3"><div></div></p>
-  <p id ="digit-4"><div></div></p>
-  <p id ="digit-5"><div></div></p>
-  <p id ="digit-6"><div></div></p>
-  <p id ="digit-7"><div></div></p>
-  <p id ="digit-8"><div></div></p>
-  <p id ="digit-9"><div></div></p>
-  <p id ="digit-10"><div></div></p>
+  <div id ="digit1"></div>
+  <div id ="digit2"></div>
+  <div id ="digit3"></div>
+  <div id ="digit4"></div>
+  <div id ="digit5"></div>
+  <div id ="digit6"></div>
+  <div id ="digit7"></div>
+  <div id ="digit8"></div>
+  <div id ="digit9"></div>
+  <div id ="digit10"></div>
   </div>
     <button type="submit" id ="submit">Submit</button>
     <p class="error"></p>
@@ -74,37 +118,48 @@
     function getRandomNumber() {
     return Math.floor(Math.random()*10)};
     function replaceNumber1() {
-    document.getElementById('digit1').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    text1 = String(getRandomNumber());
+    document.getElementById('digit1').innerHTML = text1;}
     function replaceNumber2() {
-    document.getElementById('digit2').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    text2 = String(getRandomNumber());
+    document.getElementById('digit2').innerHTML = text2;}
     function replaceNumber3() {
-    document.getElementById('digit3').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    text3 = String(getRandomNumber());
+    document.getElementById('digit3').innerHTML = text3;}
     function replaceNumber4() {
-    document.getElementById('digit4').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    text4 = String(getRandomNumber());
+    document.getElementById('digit4').innerHTML = text4;}
     function replaceNumber5() {
-    document.getElementById('digit5').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    text5 = String(getRandomNumber());
+    document.getElementById('digit5').innerHTML = text5;}
     function replaceNumber6() {
-    document.getElementById('digit6').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    text6 = String(getRandomNumber());
+    document.getElementById('digit6').innerHTML = text6;}
     function replaceNumber7() {
-    document.getElementById('digit7').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    text7 = String(getRandomNumber());
+    document.getElementById('digit7').innerHTML = text7;}
     function replaceNumber8() {
-    document.getElementById('digit8').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    text8 = String(getRandomNumber());
+    document.getElementById('digit8').innerHTML = text8;}
     function replaceNumber9() {
-    document.getElementById('digit9').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    text9 = String(getRandomNumber());
+    document.getElementById('digit9').innerHTML = text9;}
     function replaceNumber10() {
-    document.getElementById('digit10').innerHTML = '<div>'+ getRandomNumber() +'</div>'}
+    text10 = String(getRandomNumber());
+    document.getElementById('digit10').innerHTML = text10;}
     document.getElementById("submit").addEventListener("click",function(){
-      if (document.getElementById("digit-1") !== "" ||
-          document.getElementById("digit-2") !== "" ||
-          document.getElementById("digit-3") !== "" ||
-          document.getElementById("digit-4") !== "" ||
-          document.getElementById("digit-5") !== "" ||
-          document.getElementById("digit-6") !== "" ||
-          document.getElementById("digit-7") !== "" ||
-          document.getElementById("digit-8") !== "" ||
-          document.getElementById("digit-9") !== "" ||
-          document.getElementById("digit-10") !== ""){}
-    })
+      if (document.getElementById("digit-1") === "" ||
+          document.getElementById("digit-2") === "" ||
+          document.getElementById("digit-3") === "" ||
+          document.getElementById("digit-4") === "" ||
+          document.getElementById("digit-5") === "" ||
+          document.getElementById("digit-6") === "" ||
+          document.getElementById("digit-7") === "" ||
+          document.getElementById("digit-8") === "" ||
+          document.getElementById("digit-9") === "" ||
+          document.getElementById("digit-10") === ""){
+          document.getElementByClass('error').innerHTML = "Error: Fill all digits"}
+          })
   </script>
 </body>
 </html>
